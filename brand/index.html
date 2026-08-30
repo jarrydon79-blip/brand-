@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StepStyle | Shoes & Slippers</title>
+
+    <meta name="description"
+          content="Shop premium shoes and slippers at StepStyle. Discover stylish footwear at affordable prices.">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8f8f8;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            width: 100%;
+            height: 75px;
+            background: #111;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f5b400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f5b400;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 20px;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+
+            background: #f5b400;
+            color: #111;
+
+            width: 19px;
+            height: 19px;
+
+            border-radius: 50%;
+            font-size: 11px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 600px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 7%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.88),
+                    rgba(0,0,0,0.35)
+                ),
+                url("/no\ 9.png");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: white;
+        }
+
+        .hero-content small {
+            color: #f5b400;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+
+            background: #f5b400;
+            color: #111;
+
+            border: none;
+            border-radius: 5px;
+
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #f5b400;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           CATEGORIES
+        ========================== */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .category {
+            height: 280px;
+
+            position: relative;
+            overflow: hidden;
+
+            border-radius: 12px;
+        }
+
+        .category img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            transition: 0.5s;
+        }
+
+        .category:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-content {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            padding: 30px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.8)
+                );
+
+            color: white;
+        }
+
+        .category-content h3 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        /* =========================
+           PRODUCTS
+        ========================== */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+        }
+
+        .product-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .product:hover img {
+            transform: scale(1.06);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+
+            background: #111;
+            color: white;
+
+            padding: 6px 10px;
+            border-radius: 4px;
+
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: #f5b400;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            color: #999;
+            font-size: 14px;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 11px;
+
+            border: none;
+            border-radius: 5px;
+
+            background: #111;
+            color: white;
+
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .product-btn:hover {
+            background: #f5b400;
+            color: #111;
+        }
+
+        /* =========================
+           WHY US
+        ========================== */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px 20px;
+
+            text-align: center;
+            border-radius: 10px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .feature i {
+            font-size: 35px;
+            color: #f5b400;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #777;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* =========================
+           NEWSLETTER
+        ========================== */
+
+        .newsletter {
+            background: #111;
+            color: white;
+            text-align: center;
+
+            padding: 70px 20px;
+        }
+
+        .newsletter h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: auto;
+
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px;
+
+            border: none;
+            border-radius: 5px;
+
+            outline: none;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #080808;
+            color: white;
+            padding: 60px 7% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+            color: #aaa;
+        }
+
+        .footer-col li:hover {
+            color: #f5b400;
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social a {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #444;
+            border-radius: 50%;
+
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            background: #f5b400;
+            color: #111;
+        }
+
+        .copyright {
+            border-top: 1px solid #222;
+            margin-top: 40px;
+            padding-top: 20px;
+
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           WHATSAPP
+        ========================== */
+
+        .whatsapp {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+
+            width: 55px;
+            height: 55px;
+
+            background: #25D366;
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+            z-index: 999;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1000px) {
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 520px;
+                padding: 50px 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            Step<span>Style</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <div class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <small>NEW COLLECTION 2026</small>
+
+            <h1>
+                Step Into
+                <br>
+                Your Style
+            </h1>
+
+            <p>
+                Discover premium shoes and comfortable slippers
+                designed for everyday style and comfort.
+            </p>
+
+            <a href="#shop" class="btn">
+                Shop Now
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CATEGORIES
+    ========================== -->
+
+    <section class="section" id="categories">
+
+        <div class="section-title">
+
+            <span>Shop By Category</span>
+
+            <h2>Find Your Perfect Pair</h2>
+
+        </div>
+
+        <div class="categories">
+
+            <a href="#shop" class="category">
+
+                <img src="/no 3.webp"
+                     alt="Shoes Collection">
+
+                <div class="category-content">
+
+                    <h3>Men's Shoes</h3>
+
+                    <p>Explore Collection →</p>
+
+                </div>
+
+            </a>
+
+
+            <a href="#shop" class="category">
+
+                <img src="/no 4.jfif"
+                     alt="Slippers Collection">
+
+                <div class="category-content">
+
+                    <h3>Slippers</h3>
+
+                    <p>Explore Collection →</p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRODUCTS
+    ========================== -->
+
+    <section class="section" id="shop">
+
+        <div class="section-title">
+
+            <span>Our Collection</span>
+
+            <h2>Featured Products</h2>
+
+        </div>
+
+
+        <div class="products">
+
+            <!-- PRODUCT 1 -->
+
+            <article class="product">
+
+                <div class="product-image">
+
+                    <img src="/no 5.webp"
+                         alt="Classic Black Shoes">
+
+                    <span class="badge">
+                        New
+                    </span>
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Classic Black Shoes</h3>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <div class="price">
+                        Rs. 3,499
+                        <span class="old-price">
+                            Rs. 4,299
+                        </span>
+                    </div>
+
+                    <button class="product-btn">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 2 -->
+
+            <article class="product">
+
+                <div class="product-image">
+
+                    <img src="/no 6.webp"
+                         alt="Casual Sneakers">
+
+                    <span class="badge">
+                        Sale
+                    </span>
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Casual Sneakers</h3>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <div class="price">
+                        Rs. 2,999
+                        <span class="old-price">
+                            Rs. 3,799
+                        </span>
+                    </div>
+
+                    <button class="product-btn">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 3 -->
+
+            <article class="product">
+
+                <div class="product-image">
+
+                    <img src="/no 7.webp"
+                         alt="Comfort Slippers">
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Comfort Slippers</h3>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <div class="price">
+                        Rs. 1,499
+                    </div>
+
+                    <button class="product-btn">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 4 -->
+
+            <article class="product">
+
+                <div class="product-image">
+
+                    <img src="/no 8.webp"
+                         alt="Premium Slippers">
+
+                    <span class="badge">
+                        Popular
+                    </span>
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Premium Slippers</h3>
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <div class="price">
+                        Rs. 1,799
+                    </div>
+
+                    <button class="product-btn">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WHY CHOOSE US
+    ========================== -->
+
+    <section class="section" id="about">
+
+        <div class="section-title">
+
+            <span>Why Choose Us</span>
+
+            <h2>Shopping Made Simple</h2>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <h3>Fast Delivery</h3>
+
+                <p>
+                    Get your order delivered quickly
+                    to your doorstep.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <h3>Secure Shopping</h3>
+
+                <p>
+                    Your shopping experience is
+                    safe and reliable.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fa-solid fa-star"></i>
+
+                <h3>Quality Products</h3>
+
+                <p>
+                    Carefully selected footwear
+                    for everyday comfort.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    We are always here to help
+                    with your questions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         NEWSLETTER
+    ========================== -->
+
+    <section class="newsletter">
+
+        <h2>Stay Updated</h2>
+
+        <p>
+            Subscribe to get updates about new
+            products and special offers.
+        </p>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <button class="btn" type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+
+                <h3>
+                    Step<span style="color:#f5b400;">
+                        Style
+                    </span>
+                </h3>
+
+                <p>
+                    Your trusted destination for stylish,
+                    comfortable and affordable shoes
+                    and slippers.
+                </p>
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Categories</h3>
+
+                <ul>
+                    <li><a href="#shop">Men's Shoes</a></li>
+                    <li><a href="#shop">Sneakers</a></li>
+                    <li><a href="#shop">Slippers</a></li>
+                    <li><a href="#shop">New Arrivals</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Contact</h3>
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        +92 300 0000000
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        info@stepstyle.com
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Pakistan
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 StepStyle. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- WHATSAPP -->
+
+    <a
+        href="https://wa.me/923000000000"
+        class="whatsapp"
+        target="_blank"
+        aria-label="Contact us on WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  
+    <script src="script.js"></script>
+
+
+</body>
+</html>
